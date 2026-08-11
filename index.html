@@ -4,1054 +4,2991 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SECURE ACCESS</title>
+
+<title>SCP-1501-J // THE LIZARD</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --green: #8cffc1;
-    --green-bright: #b8ffda;
-    --green-dark: #3c8060;
-    --bg: #050806;
-    --panel: rgba(8, 14, 11, .88);
-    --border: rgba(140, 255, 193, .14);
-    --red: #ff5368;
+    --bg:#070909;
+    --panel:#0d1010;
+    --panel2:#111414;
+    --text:#d9dedb;
+    --muted:#737c76;
+    --dim:#4e5751;
+    --green:#9db7a5;
+    --green2:#c9dccf;
+    --red:#d95353;
+    --red2:#ff6b6b;
+    --gold:#c6ad62;
+    --purple:#9b82c7;
+    --cyan:#79aeb1;
+    --border:#252b27;
+    --border2:#353d37;
+    --mono:"IBM Plex Mono",monospace;
+    --sans:"Inter",sans-serif;
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
-html,
-body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
+html {
+    scroll-behavior:smooth;
 }
 
 body {
-    background: var(--bg);
-    color: var(--green);
-    font-family: "Inter", sans-serif;
-    overflow: hidden;
-}
-
-/* ==============================
-   BACKGROUND
-============================== */
-
-.background {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
+    margin:0;
     background:
         radial-gradient(
-            circle at 50% 45%,
-            rgba(55, 150, 100, .09),
-            transparent 35%
+            circle at 50% -15%,
+            rgba(150,180,160,.075),
+            transparent 38%
         ),
-        #050806;
+        var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    min-height:100vh;
 }
 
-/* subtle grid */
-
-.background::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        linear-gradient(
-            rgba(140,255,193,.025) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(140,255,193,.025) 1px,
-            transparent 1px
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:.22;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,.018) 0px,
+            rgba(255,255,255,.018) 1px,
+            transparent 2px,
+            transparent 4px
         );
-
-    background-size: 50px 50px;
-
-    mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        black 20%,
-        black 80%,
-        transparent
-    );
 }
 
-/* moving glow */
-
-.background::after {
-    content: "";
-    position: absolute;
-
-    width: 500px;
-    height: 500px;
-
-    left: 50%;
-    top: 50%;
-
-    transform: translate(-50%, -50%);
-
-    background: rgba(70, 220, 140, .025);
-    filter: blur(80px);
-
-    animation: breathe 5s ease-in-out infinite;
+body::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 40%,
+            rgba(0,0,0,.45)
+        );
 }
 
-@keyframes breathe {
-    0%, 100% {
-        transform: translate(-50%, -50%) scale(.9);
-        opacity: .5;
-    }
 
-    50% {
-        transform: translate(-50%, -50%) scale(1.15);
-        opacity: 1;
-    }
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    height:66px;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 28px;
+
+    background:rgba(7,9,9,.9);
+    border-bottom:1px solid var(--border);
+
+    backdrop-filter:blur(15px);
 }
 
-/* ==============================
-   TERMINAL
-============================== */
-
-.terminal {
-    position: absolute;
-
-    width: min(570px, calc(100% - 32px));
-
-    left: 50%;
-    top: 50%;
-
-    transform: translate(-50%, -50%);
-
-    background: var(--panel);
-
-    border: 1px solid var(--border);
-    border-radius: 16px;
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.65),
-        0 0 80px rgba(80,220,140,.035);
-
-    overflow: hidden;
-
-    animation: terminalIn .7s ease both;
+.header-left {
+    display:flex;
+    align-items:center;
+    gap:15px;
 }
 
-@keyframes terminalIn {
-    from {
-        opacity: 0;
-        transform:
-            translate(-50%, -47%)
-            scale(.97);
-    }
+.foundation-logo {
+    width:35px;
+    height:35px;
 
-    to {
-        opacity: 1;
-        transform:
-            translate(-50%, -50%)
-            scale(1);
-    }
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid #737d76;
+    border-radius:50%;
+
+    color:#b4beb7;
+
+    font-family:var(--mono);
+    font-size:9px;
+    font-weight:600;
+
+    letter-spacing:-1px;
 }
 
-/* ==============================
-   TOP BAR
-============================== */
+.header-title {
+    color:#a0aaa3;
 
-.topbar {
-    height: 48px;
+    font-family:var(--mono);
+    font-size:10px;
 
-    display: flex;
-    align-items: center;
-
-    padding: 0 17px;
-
-    border-bottom: 1px solid var(--border);
-
-    background: rgba(255,255,255,.012);
+    letter-spacing:2px;
 }
 
-.traffic {
-    display: flex;
-    gap: 7px;
+.header-right {
+    margin-left:auto;
+
+    display:flex;
+    align-items:center;
+    gap:17px;
 }
 
-.traffic span {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
+.classification {
+    padding:6px 10px;
 
-    background: #31483b;
+    border:1px solid #4d4021;
+
+    color:var(--gold);
+
+    font-family:var(--mono);
+    font-size:8px;
+
+    letter-spacing:1px;
 }
-
-.traffic span:first-child {
-    background: #75b895;
-}
-
-.window-title {
-    margin-left: auto;
-
-    color: #466b56;
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-
-    letter-spacing: 1.5px;
-}
-
-/* ==============================
-   CONTENT
-============================== */
-
-.content {
-    padding: 38px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.logo {
-    width: 38px;
-    height: 38px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid rgba(140,255,193,.3);
-    border-radius: 9px;
-
-    color: var(--green);
-
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 600;
-
-    box-shadow:
-        0 0 25px rgba(100,255,170,.06);
-}
-
-.brand-text h1 {
-    margin: 0;
-
-    color: #e4fff0;
-
-    font-size: 15px;
-    font-weight: 600;
-
-    letter-spacing: .5px;
-}
-
-.brand-text p {
-    margin: 4px 0 0;
-
-    color: #456b55;
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 9px;
-
-    letter-spacing: 1.5px;
-}
-
-/* ==============================
-   STATUS
-============================== */
 
 .status {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    color:#708477;
 
-    gap: 9px;
-
-    margin-top: 32px;
+    font-family:var(--mono);
+    font-size:8px;
 }
 
-.status-item {
-    padding: 13px 14px;
-
-    background: rgba(255,255,255,.018);
-
-    border: 1px solid rgba(140,255,193,.07);
-    border-radius: 8px;
+.status::before {
+    content:"●";
+    color:#779982;
+    margin-right:6px;
 }
 
-.status-label {
-    color: #3f644f;
 
-    font-family: "JetBrains Mono", monospace;
-    font-size: 8px;
+/* =========================================================
+   CONTAINER
+========================================================= */
 
-    letter-spacing: 1.5px;
+.container {
+    width:min(1200px,calc(100% - 40px));
+    margin:auto;
+    padding:65px 0 100px;
 }
 
-.status-value {
-    display: flex;
-    align-items: center;
-    gap: 7px;
 
-    margin-top: 7px;
+/* =========================================================
+   HERO
+========================================================= */
 
-    color: #b2e9c9;
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
+.hero {
+    padding-bottom:50px;
+    border-bottom:1px solid var(--border);
 }
 
-.online {
-    width: 6px;
-    height: 6px;
+.eyebrow {
+    margin-bottom:18px;
 
-    border-radius: 50%;
+    color:#626c65;
 
-    background: var(--green);
+    font-family:var(--mono);
+    font-size:9px;
 
-    box-shadow: 0 0 9px var(--green);
-
-    animation: onlinePulse 2s infinite;
+    letter-spacing:2px;
 }
 
-@keyframes onlinePulse {
-    50% {
-        opacity: .4;
-    }
+.eyebrow span {
+    color:var(--red);
 }
 
-/* ==============================
-   DIVIDER
-============================== */
+h1 {
+    margin:0;
 
-.divider {
-    height: 1px;
+    color:#e5e9e6;
 
-    margin: 28px 0;
+    font-size:clamp(46px,8vw,90px);
+
+    line-height:.9;
+
+    letter-spacing:-5px;
+
+    font-weight:800;
+}
+
+.codename {
+    margin-top:18px;
+
+    color:#7f8982;
+
+    font-family:var(--mono);
+    font-size:13px;
+
+    letter-spacing:2px;
+}
+
+.hero-grid {
+    display:grid;
+    grid-template-columns:1fr 330px;
+
+    gap:60px;
+
+    margin-top:42px;
+}
+
+.intro {
+    color:#aeb6b0;
+
+    font-size:14px;
+    line-height:1.9;
+}
+
+.intro strong {
+    color:#dce2dd;
+}
+
+.warning {
+    padding:20px;
+
+    border:1px solid #4b2929;
 
     background:
         linear-gradient(
-            90deg,
-            transparent,
-            rgba(140,255,193,.18),
+            135deg,
+            rgba(130,30,30,.08),
             transparent
         );
 }
 
-/* ==============================
-   LOGIN
-============================== */
+.warning-title {
+    margin-bottom:12px;
 
-.prompt {
-    margin-bottom: 10px;
+    color:var(--red2);
 
-    color: #527d64;
+    font-family:var(--mono);
+    font-size:9px;
 
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
+    letter-spacing:1.5px;
 }
 
-.prompt span {
-    color: var(--green);
+.warning-text {
+    color:#aa8585;
+
+    font-size:11px;
+
+    line-height:1.75;
 }
 
-label {
-    display: block;
 
-    margin-bottom: 9px;
+/* =========================================================
+   META
+========================================================= */
 
-    color: #9bd5b4;
+.meta {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
 
-    font-size: 11px;
-    font-weight: 500;
+    margin-top:45px;
+
+    border:1px solid var(--border);
 }
 
-.input-wrap {
-    position: relative;
+.meta-item {
+    padding:18px;
+
+    border-right:1px solid var(--border);
 }
 
-input {
-    width: 100%;
-    height: 52px;
-
-    padding: 0 16px;
-
-    border: 1px solid rgba(140,255,193,.14);
-    border-radius: 8px;
-
-    outline: none;
-
-    background: rgba(0,0,0,.3);
-
-    color: var(--green-bright);
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 14px;
-
-    letter-spacing: 3px;
-
-    transition:
-        border-color .2s,
-        box-shadow .2s,
-        background .2s;
+.meta-item:last-child {
+    border-right:0;
 }
 
-input:hover {
-    border-color: rgba(140,255,193,.25);
+.meta-label {
+    color:#58615b;
+
+    font-family:var(--mono);
+    font-size:8px;
+
+    letter-spacing:1.3px;
 }
 
-input:focus {
-    border-color: rgba(140,255,193,.55);
+.meta-value {
+    margin-top:8px;
 
-    background: rgba(0,0,0,.4);
+    color:#c1c9c3;
 
-    box-shadow:
-        0 0 0 3px rgba(140,255,193,.045),
-        0 0 30px rgba(140,255,193,.04);
+    font-family:var(--mono);
+    font-size:11px;
 }
 
-input::placeholder {
-    color: #34523f;
-
-    letter-spacing: 1px;
-}
-
-/* ==============================
-   BUTTON
-============================== */
-
-button {
-    width: 100%;
-    height: 50px;
-
-    margin-top: 11px;
-
-    border: 1px solid rgba(140,255,193,.28);
-    border-radius: 8px;
-
-    background: rgba(140,255,193,.055);
-
-    color: var(--green);
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    font-weight: 600;
-
-    letter-spacing: 2px;
-
-    cursor: pointer;
-
-    transition:
-        background .2s,
-        border-color .2s,
-        box-shadow .2s,
-        transform .15s;
-}
-
-button:hover {
-    background: rgba(140,255,193,.11);
-
-    border-color: rgba(140,255,193,.55);
-
-    box-shadow:
-        0 0 25px rgba(140,255,193,.06);
-}
-
-button:active {
-    transform: scale(.985);
-}
-
-/* ==============================
-   MESSAGE
-============================== */
-
-#message {
-    min-height: 52px;
-
-    margin-top: 17px;
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-
-    line-height: 1.8;
-}
-
-.message-success {
-    color: var(--green);
+.meta-value.impossible {
+    color:var(--purple);
 
     text-shadow:
-        0 0 12px rgba(140,255,193,.3);
+        0 0 15px rgba(155,130,199,.18);
 }
 
-.message-error {
-    color: var(--red);
 
-    text-shadow:
-        0 0 12px rgba(255,83,104,.25);
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content-grid {
+    display:grid;
+
+    grid-template-columns:230px 1fr;
+
+    gap:55px;
+
+    margin-top:55px;
 }
 
-.message-loading {
-    color: #6d9e80;
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    position:sticky;
+    top:90px;
+    align-self:start;
 }
 
-/* ==============================
+.sidebar-title {
+    margin-bottom:15px;
+
+    color:#58615b;
+
+    font-family:var(--mono);
+    font-size:9px;
+
+    letter-spacing:1.5px;
+}
+
+.nav-button {
+    display:block;
+
+    width:100%;
+
+    margin-bottom:4px;
+    padding:11px 12px;
+
+    background:transparent;
+
+    border:1px solid transparent;
+
+    color:#727b75;
+
+    text-align:left;
+
+    font-family:var(--mono);
+    font-size:9px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    color:#c5cec8;
+    background:#111514;
+    border-color:var(--border);
+}
+
+.clearance {
+    margin-top:28px;
+    padding:15px;
+
+    border:1px solid var(--border);
+
+    background:#0a0c0c;
+}
+
+.clearance-label {
+    color:#4f5752;
+
+    font-family:var(--mono);
+    font-size:8px;
+}
+
+.clearance-value {
+    margin-top:7px;
+
+    color:var(--green);
+
+    font-family:var(--mono);
+    font-size:10px;
+}
+
+
+/* =========================================================
+   ARTICLE
+========================================================= */
+
+article section {
+    margin-bottom:70px;
+}
+
+.section-number {
+    margin-bottom:9px;
+
+    color:#4f5852;
+
+    font-family:var(--mono);
+    font-size:9px;
+
+    letter-spacing:1px;
+}
+
+h2 {
+    margin:0 0 23px;
+
+    color:#dce1de;
+
+    font-size:26px;
+
+    letter-spacing:-1px;
+}
+
+h3 {
+    color:#c9d0cb;
+
+    font-size:16px;
+
+    margin-top:30px;
+}
+
+p {
+    color:#adb5af;
+
+    font-size:14px;
+
+    line-height:1.9;
+}
+
+strong {
+    color:#d8ded9;
+}
+
+
+/* =========================================================
+   CONTAINMENT
+========================================================= */
+
+.containment {
+    padding:23px;
+
+    border-left:2px solid #748b79;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(100,140,110,.055),
+            transparent
+        );
+}
+
+.containment p {
+    margin:0;
+}
+
+
+/* =========================================================
+   THE LIZARD CARD
+========================================================= */
+
+.lizard-card {
+    position:relative;
+
+    margin:35px 0;
+
+    min-height:330px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(150,180,160,.045),
+            transparent 50%
+        ),
+        #080a09;
+}
+
+.lizard {
+    position:relative;
+
+    width:240px;
+    height:105px;
+
+    filter:
+        drop-shadow(
+            0 20px 25px rgba(0,0,0,.5)
+        );
+
+    animation:lizardIdle 4s ease-in-out infinite;
+}
+
+@keyframes lizardIdle {
+
+    0%,100% {
+        transform:translateY(0);
+    }
+
+    50% {
+        transform:translateY(-5px);
+    }
+}
+
+.lizard-body {
+    position:absolute;
+
+    left:55px;
+    top:30px;
+
+    width:130px;
+    height:55px;
+
+    border-radius:
+        55% 48% 45% 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #7c8d82,
+            #3d4c43
+        );
+
+    border:1px solid #95a69a;
+}
+
+.lizard-head {
+    position:absolute;
+
+    left:160px;
+    top:24px;
+
+    width:60px;
+    height:50px;
+
+    border-radius:
+        60% 65% 45% 45%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #82968a,
+            #425248
+        );
+
+    border:1px solid #9bab9f;
+}
+
+.eye {
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    right:12px;
+    top:12px;
+
+    border-radius:50%;
+
+    background:#111;
+
+    border:1px solid #c6d3ca;
+}
+
+.eye::after {
+    content:"";
+
+    position:absolute;
+
+    inset:2px;
+
+    border-radius:50%;
+
+    background:#e3f0e7;
+}
+
+.leg {
+    position:absolute;
+
+    width:45px;
+    height:13px;
+
+    background:#526259;
+
+    border-radius:100%;
+
+    transform:rotate(25deg);
+}
+
+.leg.one {
+    left:70px;
+    top:70px;
+}
+
+.leg.two {
+    left:125px;
+    top:70px;
+
+    transform:rotate(-20deg);
+}
+
+.tail {
+    position:absolute;
+
+    left:20px;
+    top:47px;
+
+    width:75px;
+    height:18px;
+
+    border-radius:100% 20% 20% 100%;
+
+    background:#4a5a50;
+
+    transform:rotate(-12deg);
+
+    transform-origin:right;
+}
+
+.lizard-caption {
+    position:absolute;
+
+    bottom:15px;
+    left:0;
+    right:0;
+
+    text-align:center;
+
+    color:#505a54;
+
+    font-family:var(--mono);
+    font-size:8px;
+
+    letter-spacing:1.5px;
+}
+
+
+/* =========================================================
+   POWER SCALE
+========================================================= */
+
+.power-scale {
+    margin:35px 0;
+
+    border:1px solid var(--border);
+
+    background:#090b0b;
+}
+
+.scale-header {
+    padding:14px;
+
+    border-bottom:1px solid var(--border);
+
+    color:#727c75;
+
+    font-family:var(--mono);
+
+    font-size:9px;
+
+    letter-spacing:1px;
+}
+
+.scale-row {
+    display:grid;
+
+    grid-template-columns:160px 1fr 90px;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:13px 15px;
+
+    border-bottom:1px solid var(--border);
+
+    font-family:var(--mono);
+
+    font-size:9px;
+}
+
+.scale-row:last-child {
+    border-bottom:0;
+}
+
+.scale-name {
+    color:#737d76;
+}
+
+.bar {
+    height:5px;
+
+    background:#1b201d;
+
+    overflow:hidden;
+}
+
+.bar-fill {
+    height:100%;
+
+    background:#83988a;
+
+    box-shadow:0 0 10px rgba(130,160,140,.2);
+}
+
+.bar-fill.red {
+    background:var(--red);
+}
+
+.bar-fill.purple {
+    background:var(--purple);
+}
+
+.scale-result {
+    color:#9da99f;
+
+    text-align:right;
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+.camera {
+    border:1px solid var(--border);
+
+    background:#050606;
+
+    overflow:hidden;
+}
+
+.camera-top {
+    height:40px;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 13px;
+
+    border-bottom:1px solid var(--border);
+
+    color:#68716b;
+
+    font-family:var(--mono);
+
+    font-size:9px;
+}
+
+.camera-status {
+    margin-left:auto;
+    color:#7f9a87;
+}
+
+.camera-screen {
+    position:relative;
+
+    height:350px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #171b18,
+            #050606 70%
+        );
+}
+
+.floor {
+    position:absolute;
+
+    bottom:0;
+    left:10%;
+    right:10%;
+
+    height:25%;
+
+    border-top:1px solid #303731;
+
+    transform:perspective(400px) rotateX(20deg);
+}
+
+.camera-lizard {
+    position:relative;
+
+    transform:scale(.7);
+
+    transition:.7s;
+
+    z-index:3;
+}
+
+.camera-noise {
+    position:absolute;
+    inset:0;
+
+    opacity:.08;
+
+    background-image:
+        radial-gradient(
+            rgba(255,255,255,.7) 1px,
+            transparent 1px
+        );
+
+    background-size:3px 3px;
+
+    animation:noise .12s infinite;
+}
+
+@keyframes noise {
+    0% {transform:translate(0,0)}
+    25% {transform:translate(2px,-1px)}
+    50% {transform:translate(-1px,2px)}
+    75% {transform:translate(1px,1px)}
+    100% {transform:translate(0,0)}
+}
+
+.scan {
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    height:1px;
+
+    background:rgba(180,220,190,.18);
+
+    animation:scan 4s linear infinite;
+}
+
+@keyframes scan {
+    from {top:0}
+    to {top:100%}
+}
+
+.camera-controls {
+    display:flex;
+    gap:7px;
+
+    padding:11px;
+
+    border-top:1px solid var(--border);
+}
+
+.cam-button {
+    flex:1;
+
+    padding:10px;
+
+    border:1px solid var(--border);
+
+    background:#0c0f0e;
+
+    color:#737d76;
+
+    font-family:var(--mono);
+
+    font-size:8px;
+
+    cursor:pointer;
+}
+
+.cam-button:hover {
+    color:#ccd5cf;
+
+    border-color:var(--border2);
+}
+
+
+/* =========================================================
+   REDACTED
+========================================================= */
+
+.redacted {
+    display:inline-block;
+
+    padding:1px 5px;
+
+    background:#171a18;
+
+    color:transparent;
+
+    cursor:pointer;
+
+    border-radius:2px;
+
+    transition:.25s;
+}
+
+.redacted:hover {
+    color:#bdc9c1;
+    background:#2a302c;
+}
+
+
+/* =========================================================
+   RESEARCH LOG
+========================================================= */
+
+.research-log {
+    border:1px solid var(--border);
+}
+
+.log-entry {
+    padding:23px;
+
+    border-bottom:1px solid var(--border);
+}
+
+.log-entry:last-child {
+    border-bottom:0;
+}
+
+.log-head {
+    display:flex;
+    justify-content:space-between;
+
+    margin-bottom:13px;
+
+    color:#657068;
+
+    font-family:var(--mono);
+
+    font-size:9px;
+}
+
+.log-entry p {
+    margin:0;
+}
+
+.quote {
+    margin:20px 0;
+
+    padding:15px;
+
+    border-left:2px solid #5d6f62;
+
+    background:#0a0d0c;
+
+    color:#aab6ad;
+
+    font-family:var(--mono);
+
+    font-size:10px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
+   INCIDENT
+========================================================= */
+
+.incident {
+    border:1px solid #4d2929;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(120,25,25,.06),
+            transparent
+        );
+}
+
+.incident-header {
+    padding:15px;
+
+    border-bottom:1px solid #3b2424;
+
+    color:var(--red2);
+
+    font-family:var(--mono);
+
+    font-size:9px;
+
+    letter-spacing:1px;
+}
+
+.incident-body {
+    padding:22px;
+}
+
+.incident-body p {
+    margin-top:0;
+}
+
+
+/* =========================================================
+   TERMINAL
+========================================================= */
+
+.terminal {
+    border:1px solid var(--border);
+
+    background:#050707;
+
+    overflow:hidden;
+}
+
+.terminal-header {
+    padding:12px 14px;
+
+    border-bottom:1px solid var(--border);
+
+    color:#657068;
+
+    font-family:var(--mono);
+
+    font-size:9px;
+}
+
+.terminal-body {
+    padding:20px;
+
+    min-height:220px;
+
+    color:#85938a;
+
+    font-family:var(--mono);
+
+    font-size:10px;
+
+    line-height:1.9;
+}
+
+.command {
+    color:#b0beb5;
+}
+
+.command::before {
+    content:"root@foundation:~$ ";
+
+    color:#58715f;
+}
+
+.cursor {
+    display:inline-block;
+
+    width:6px;
+    height:12px;
+
+    background:#94aa9b;
+
+    animation:blink .8s infinite;
+
+    vertical-align:middle;
+}
+
+@keyframes blink {
+    50% {opacity:0}
+}
+
+
+/* =========================================================
+   SECRET
+========================================================= */
+
+.secret {
+    margin-top:30px;
+
+    padding:20px;
+
+    border:1px solid #332946;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(100,70,140,.07),
+            transparent
+        );
+}
+
+.secret-title {
+    color:#9b82c7;
+
+    font-family:var(--mono);
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    margin-bottom:12px;
+}
+
+.secret-content {
+    color:#9b91aa;
+
+    font-family:var(--mono);
+
+    font-size:10px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
    FOOTER
-============================== */
+========================================================= */
 
-.footer {
-    display: flex;
-    justify-content: space-between;
+footer {
+    padding:35px 20px;
 
-    margin-top: 4px;
+    border-top:1px solid var(--border);
 
-    color: #294634;
+    color:#4f5852;
 
-    font-family: "JetBrains Mono", monospace;
-    font-size: 8px;
+    text-align:center;
 
-    letter-spacing: 1px;
+    font-family:var(--mono);
+
+    font-size:8px;
+
+    line-height:2;
 }
 
-/* ==============================
-   DENIED
-============================== */
 
-.denied {
-    animation: shake .38s ease;
+/* =========================================================
+   GOD MODE
+========================================================= */
+
+body.god-mode {
+    --green:#d8c8ff;
+    --green2:#eee8ff;
+    --purple:#d9c4ff;
 }
 
-@keyframes shake {
-    0%, 100% {
-        transform: translate(-50%, -50%);
-    }
-
-    20% {
-        transform: translate(calc(-50% - 8px), -50%);
-    }
-
-    40% {
-        transform: translate(calc(-50% + 8px), -50%);
-    }
-
-    60% {
-        transform: translate(calc(-50% - 5px), -50%);
-    }
-
-    80% {
-        transform: translate(calc(-50% + 5px), -50%);
-    }
+body.god-mode .camera-screen {
+    background:
+        radial-gradient(
+            circle,
+            rgba(150,100,220,.22),
+            #050606 65%
+        );
 }
 
-/* ==============================
-   ACCESS GRANTED
-============================== */
+body.god-mode .camera-lizard {
+    transform:scale(2.5);
 
-.granted {
-    position: fixed;
-    inset: 0;
-
-    z-index: 100;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #030604;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        opacity .45s ease,
-        visibility .45s;
+    filter:
+        drop-shadow(
+            0 0 35px rgba(180,130,255,.8)
+        );
 }
 
-.granted.active {
-    opacity: 1;
-    visibility: visible;
+body.god-mode .foundation-logo {
+    border-color:#bba4e7;
+    color:#d6c5fa;
 }
 
-.granted-inner {
-    width: min(520px, calc(100% - 40px));
-
-    text-align: center;
+body.god-mode .classification {
+    border-color:#5a4477;
+    color:#c7a9f4;
 }
 
-.check {
-    width: 58px;
-    height: 58px;
 
-    margin: 0 auto 27px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid var(--green);
-    border-radius: 50%;
-
-    color: var(--green);
-
-    font-size: 25px;
-
-    box-shadow:
-        0 0 25px rgba(140,255,193,.15),
-        inset 0 0 20px rgba(140,255,193,.04);
-
-    animation: checkPulse 1.2s ease infinite alternate;
-}
-
-@keyframes checkPulse {
-    to {
-        box-shadow:
-            0 0 45px rgba(140,255,193,.3),
-            inset 0 0 25px rgba(140,255,193,.07);
-    }
-}
-
-.granted h2 {
-    margin: 0;
-
-    color: var(--green);
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: clamp(25px, 7vw, 48px);
-    font-weight: 500;
-
-    letter-spacing: 4px;
-
-    text-shadow:
-        0 0 25px rgba(140,255,193,.3);
-
-    animation: grantedGlitch .12s infinite alternate;
-}
-
-@keyframes grantedGlitch {
-    from {
-        transform: translateX(-1px);
-    }
-
-    to {
-        transform: translateX(1px);
-    }
-}
-
-.granted p {
-    margin: 16px 0 25px;
-
-    color: #527d64;
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 9px;
-
-    letter-spacing: 2px;
-}
-
-.progress {
-    width: 100%;
-    height: 2px;
-
-    background: #14261c;
-
-    overflow: hidden;
-}
-
-.progress-bar {
-    width: 0%;
-    height: 100%;
-
-    background: var(--green);
-
-    box-shadow: 0 0 12px var(--green);
-
-    transition: width 1.2s linear;
-}
-
-/* ==============================
+/* =========================================================
    MOBILE
-============================== */
+========================================================= */
 
-@media (max-width: 550px) {
+@media(max-width:850px) {
 
-    .content {
-        padding: 27px 22px;
+    header {
+        padding:0 15px;
+    }
+
+    .header-title {
+        font-size:8px;
     }
 
     .status {
-        grid-template-columns: 1fr;
+        display:none;
     }
 
-    .window-title {
-        display: none;
+    .container {
+        width:calc(100% - 28px);
+        padding-top:42px;
     }
 
-    .terminal {
-        border-radius: 12px;
+    .hero-grid {
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .meta {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .meta-item:nth-child(2n) {
+        border-right:0;
+    }
+
+    .content-grid {
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .sidebar {
+        position:static;
+    }
+
+    .nav {
+        display:flex;
+        overflow-x:auto;
+        gap:5px;
+    }
+
+    .nav-button {
+        width:auto;
+        white-space:nowrap;
+    }
+
+    .clearance {
+        display:none;
+    }
+
+    .scale-row {
+        grid-template-columns:110px 1fr 70px;
     }
 }
+
+
+@media(max-width:500px) {
+
+    h1 {
+        letter-spacing:-3px;
+    }
+
+    .meta {
+        grid-template-columns:1fr;
+    }
+
+    .meta-item {
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .meta-item:last-child {
+        border-bottom:0;
+    }
+
+    .scale-row {
+        grid-template-columns:1fr;
+        gap:7px;
+    }
+
+    .scale-result {
+        text-align:left;
+    }
+}
+
 </style>
 </head>
 
 
 <body>
 
-<div class="background"></div>
 
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
-<!-- ==============================
-     MAIN TERMINAL
-============================== -->
+<header>
 
-<main class="terminal" id="terminal">
+    <div class="header-left">
 
-    <header class="topbar">
-
-        <div class="traffic">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="foundation-logo">
+            SCP
         </div>
 
-        <div class="window-title">
-            SECURE_ACCESS // TERMINAL
-        </div>
-
-    </header>
-
-
-    <section class="content">
-
-        <div class="brand">
-
-            <div class="logo">
-                X
-            </div>
-
-            <div class="brand-text">
-                <h1>SECURE ACCESS</h1>
-
-                <p>
-                    RESTRICTED SYSTEM
-                </p>
-            </div>
-
-        </div>
-
-
-        <div class="status">
-
-            <div class="status-item">
-
-                <div class="status-label">
-                    SYSTEM
-                </div>
-
-                <div class="status-value">
-                    <span class="online"></span>
-                    ONLINE
-                </div>
-
-            </div>
-
-
-            <div class="status-item">
-
-                <div class="status-label">
-                    SECURITY
-                </div>
-
-                <div class="status-value">
-                    <span class="online"></span>
-                    ACTIVE
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="divider"></div>
-
-
-        <div class="prompt">
-            <span>root@secure</span>:~$ authentication_required
-        </div>
-
-
-        <label for="password">
-            ACCESS CODE
-        </label>
-
-
-        <div class="input-wrap">
-
-            <input
-                id="password"
-                type="password"
-                placeholder="Enter access code..."
-                autocomplete="off"
-                spellcheck="false"
-            >
-
-        </div>
-
-
-        <button id="loginButton">
-            AUTHENTICATE
-        </button>
-
-
-        <div id="message"></div>
-
-
-        <div class="footer">
-
-            <span>NODE-01</span>
-            <span>ENCRYPTED</span>
-            <span>SECURE</span>
-
-        </div>
-
-    </section>
-
-</main>
-
-
-<!-- ==============================
-     ACCESS GRANTED SCREEN
-============================== -->
-
-<div class="granted" id="granted">
-
-    <div class="granted-inner">
-
-        <div class="check">
-            ✓
-        </div>
-
-        <h2>
-            ACCESS GRANTED
-        </h2>
-
-        <p>
-            CREDENTIALS VERIFIED // REDIRECTING
-        </p>
-
-        <div class="progress">
-            <div
-                class="progress-bar"
-                id="progressBar"
-            ></div>
+        <div class="header-title">
+            FOUNDATION // SECURE DATABASE
         </div>
 
     </div>
 
+
+    <div class="header-right">
+
+        <div class="classification">
+            CLEARANCE LEVEL 4
+        </div>
+
+        <div class="status">
+            SYSTEM ONLINE
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="eyebrow">
+        DATABASE ENTRY / <span>CLASSIFIED</span> / HUMOR DIVISION
+    </div>
+
+
+    <h1>
+        SCP-1501-J
+    </h1>
+
+
+    <div class="codename">
+        "THE LIZARD"
+    </div>
+
+
+    <div class="hero-grid">
+
+
+        <div class="intro">
+
+            SCP-1501-J представляет собой
+            <strong>обычную ящерицу</strong> вида
+            <em>Podarcis muralis</em>.
+
+            <br><br>
+
+            На данный момент Фонд не обнаружил никаких
+            физических отличий SCP-1501-J от обычной ящерицы.
+
+            У него четыре лапы.
+
+            Один хвост.
+
+            Два глаза.
+
+            Он любит греться на камнях.
+
+            Иногда ест насекомых.
+
+            Иногда просто сидит.
+
+            <br><br>
+
+            Согласно всем проведённым исследованиям,
+            SCP-1501-J также является одновременно
+            <strong>высшей формой существования,
+            абсолютным принципом реальности,
+            создателем нескольких мультивселенных
+            и, вероятно, причиной существования самого
+            понятия "существование".</strong>
+
+            <br><br>
+
+            Сам SCP-1501-J, судя по всему,
+            не подозревает об этом.
+
+        </div>
+
+
+        <div class="warning">
+
+            <div class="warning-title">
+                ⚠ CRITICAL INFORMATION
+            </div>
+
+            <div class="warning-text">
+
+                НЕ ПЫТАЙТЕСЬ УБИТЬ SCP-1501-J.
+
+                <br><br>
+
+                Предыдущий эксперимент привёл к удалению
+                из реальности трёх измерений, двух сотрудников
+                и одной кофемашины.
+
+                <br><br>
+
+                Ящерица просто продолжила сидеть на камне.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- META -->
+
+    <div class="meta">
+
+
+        <div class="meta-item">
+
+            <div class="meta-label">
+                OBJECT CLASS
+            </div>
+
+            <div class="meta-value">
+                SAFE
+            </div>
+
+        </div>
+
+
+        <div class="meta-item">
+
+            <div class="meta-label">
+                SECONDARY CLASS
+            </div>
+
+            <div class="meta-value">
+                ███████
+            </div>
+
+        </div>
+
+
+        <div class="meta-item">
+
+            <div class="meta-label">
+                THREAT
+            </div>
+
+            <div class="meta-value impossible">
+                YES
+            </div>
+
+        </div>
+
+
+        <div class="meta-item">
+
+            <div class="meta-label">
+                COSMIC RANK
+            </div>
+
+            <div class="meta-value impossible">
+                UNKNOWN
+            </div>
+
+        </div>
+
+
+        <div class="meta-item">
+
+            <div class="meta-label">
+                CURRENT MOOD
+            </div>
+
+            <div class="meta-value">
+                HUNGRY
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<div class="content-grid">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-title">
+        DOCUMENT INDEX
+    </div>
+
+
+    <nav>
+
+        <button
+            class="nav-button active"
+            onclick="scrollToSection('containment')"
+        >
+            01 / CONTAINMENT
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="scrollToSection('description')"
+        >
+            02 / DESCRIPTION
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="scrollToSection('scale')"
+        >
+            03 / POWER SCALE
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="scrollToSection('camera')"
+        >
+            04 / LIVE FEED
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="scrollToSection('research')"
+        >
+            05 / RESEARCH LOGS
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="scrollToSection('incident')"
+        >
+            06 / INCIDENTS
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="scrollToSection('terminal')"
+        >
+            07 / TERMINAL
+        </button>
+
+    </nav>
+
+
+    <div class="clearance">
+
+        <div class="clearance-label">
+            CURRENT CLEARANCE
+        </div>
+
+        <div class="clearance-value">
+            LEVEL 4 / AUTHORIZED
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ARTICLE -->
+
+<article>
+
+
+<!-- =====================================================
+     CONTAINMENT
+===================================================== -->
+
+<section id="containment">
+
+    <div class="section-number">
+        SECTION 01
+    </div>
+
+    <h2>
+        Special Containment Procedures
+    </h2>
+
+
+    <div class="containment">
+
+        <p>
+
+            SCP-1501-J содержится в специально оборудованном
+            террариуме площадью 0,8 м² в Биологическом секторе
+            Исследовательского комплекса-██.
+
+            <br><br>
+
+            Внутри террариума должны находиться:
+
+            <br><br>
+
+            — один камень;
+
+            <br>
+
+            — две ветки;
+
+            <br>
+
+            — миска с водой;
+
+            <br>
+
+            — живые насекомые;
+
+            <br>
+
+            — источник тепла;
+
+            <br>
+
+            — ничего, что SCP-1501-J не просил.
+
+            <br><br>
+
+            Последний пункт был добавлен после того,
+            как исследователь ███████ попытался разместить
+            внутри террариума игрушечную машинку.
+
+            В результате игрушечная машинка стала
+            <strong>концептуальным богом скорости</strong>
+            и была уничтожена.
+
+            <br><br>
+
+            <strong>
+                SCP-1501-J запрещено подвергать стрессу,
+                оскорблять, будить без необходимости
+                и спрашивать его о смысле жизни.
+            </strong>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DESCRIPTION
+===================================================== -->
+
+<section id="description">
+
+    <div class="section-number">
+        SECTION 02
+    </div>
+
+    <h2>
+        Description
+    </h2>
+
+
+    <p>
+
+        SCP-1501-J внешне представляет собой небольшую
+        зелёно-коричневую ящерицу длиной около 17 см.
+
+        <br><br>
+
+        Объект не демонстрирует повышенного интеллекта,
+        телепатии или какой-либо очевидной аномальной
+        активности.
+
+        Он не разговаривает.
+
+        Не летает.
+
+        Не стреляет лазерами.
+
+        Не создаёт чёрные дыры.
+
+        Не контролирует разум.
+
+        <br><br>
+
+        По крайней мере,
+        <strong>намеренно.</strong>
+
+    </p>
+
+
+    <p>
+
+        Первые аномальные свойства были обнаружены,
+        когда исследовательская группа попыталась
+        определить температуру тела объекта.
+
+        Термометр показал:
+
+    </p>
+
+
+    <div class="quote">
+
+        36.7 °C
+
+        <br><br>
+
+        После чего прибор внезапно показал:
+
+        <br>
+
+        36.7 °C
+
+        <br><br>
+
+        Затем:
+
+        <br>
+
+        36.7 °C
+
+        <br><br>
+
+        Затем термометр сообщил,
+        что температура SCP-1501-J равна
+        <strong>температуре Вселенной.</strong>
+
+        <br><br>
+
+        После этого прибор начал плакать.
+
+    </div>
+
+
+    <p>
+
+        В дальнейшем выяснилось, что SCP-1501-J
+        не просто существует внутри Вселенной.
+
+        Согласно некоторым экспериментам,
+        <strong>Вселенная существует внутри SCP-1501-J,
+        но только тогда, когда ему интересно.</strong>
+
+    </p>
+
+
+    <p>
+
+        Данная теория считается маловероятной.
+
+        Однако отдел теоретической физики не смог
+        предложить более вероятную.
+
+    </p>
+
+
+    <!-- LIZARD -->
+
+    <div class="lizard-card">
+
+        <div class="lizard">
+
+            <div class="tail"></div>
+
+            <div class="lizard-body"></div>
+
+            <div class="lizard-head">
+
+                <div class="eye"></div>
+
+            </div>
+
+            <div class="leg one"></div>
+            <div class="leg two"></div>
+
+        </div>
+
+
+        <div class="lizard-caption">
+            FIGURE 1501-J-01 // SCP-1501-J
+        </div>
+
+    </div>
+
+
+    <p>
+
+        На фотографии выше изображён SCP-1501-J.
+
+        <br><br>
+
+        Это одна из наиболее точных фотографий,
+        когда-либо полученных Фондом.
+
+        <br><br>
+
+        В момент создания изображения
+        фотограф находился на расстоянии 4,2 метра
+        от объекта.
+
+        <br><br>
+
+        На 17-м кадре EXIF-данные фотографии
+        содержали координаты:
+
+        <span class="redacted">
+            ███████████████████████████
+        </span>
+
+        После раскрытия фрагмента
+        координаты указывали на
+        <strong>центр наблюдаемой Вселенной.</strong>
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     POWER SCALE
+===================================================== -->
+
+<section id="scale">
+
+    <div class="section-number">
+        SECTION 03
+    </div>
+
+    <h2>
+        Ontological Threat Assessment
+    </h2>
+
+
+    <p>
+
+        Отдел аномальных измерений попытался
+        классифицировать SCP-1501-J по стандартной
+        шкале угроз.
+
+        Результаты оказались неудовлетворительными.
+
+    </p>
+
+
+    <div class="power-scale">
+
+        <div class="scale-header">
+            COMPARATIVE POWER ANALYSIS
+        </div>
+
+
+        <div class="scale-row">
+
+            <div class="scale-name">
+                HUMAN
+            </div>
+
+            <div class="bar">
+                <div
+                    class="bar-fill"
+                    style="width:4%"
+                ></div>
+            </div>
+
+            <div class="scale-result">
+                4%
+            </div>
+
+        </div>
+
+
+        <div class="scale-row">
+
+            <div class="scale-name">
+                DEMIGOD
+            </div>
+
+            <div class="bar">
+                <div
+                    class="bar-fill"
+                    style="width:17%"
+                ></div>
+            </div>
+
+            <div class="scale-result">
+                17%
+            </div>
+
+        </div>
+
+
+        <div class="scale-row">
+
+            <div class="scale-name">
+                GOD
+            </div>
+
+            <div class="bar">
+                <div
+                    class="bar-fill"
+                    style="width:43%"
+                ></div>
+            </div>
+
+            <div class="scale-result">
+                43%
+            </div>
+
+        </div>
+
+
+        <div class="scale-row">
+
+            <div class="scale-name">
+                ELDER ENTITY
+            </div>
+
+            <div class="bar">
+                <div
+                    class="bar-fill red"
+                    style="width:71%"
+                ></div>
+            </div>
+
+            <div class="scale-result">
+                71%
+            </div>
+
+        </div>
+
+
+        <div class="scale-row">
+
+            <div class="scale-name">
+                MULTIVERSAL
+            </div>
+
+            <div class="bar">
+                <div
+                    class="bar-fill purple"
+                    style="width:100%"
+                ></div>
+            </div>
+
+            <div class="scale-result">
+                ERROR
+            </div>
+
+        </div>
+
+
+        <div class="scale-row">
+
+            <div class="scale-name">
+                SCP-1501-J
+            </div>
+
+            <div class="bar">
+                <div
+                    class="bar-fill purple"
+                    style="width:100%"
+                ></div>
+            </div>
+
+            <div class="scale-result">
+                WHY
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <p>
+
+        После третьего теста руководитель проекта
+        запретил дальнейшие попытки измерения
+        "уровня силы" SCP-1501-J.
+
+        Причиной стало то, что каждый новый тест
+        приводил к увеличению количества нулей
+        в отчёте.
+
+        В конечном результате файл достиг
+        размера 8,4 ТБ и состоял исключительно
+        из цифры <strong>1</strong>.
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     CAMERA
+===================================================== -->
+
+<section id="camera">
+
+    <div class="section-number">
+        SECTION 04
+    </div>
+
+    <h2>
+        Live Surveillance Feed
+    </h2>
+
+
+    <div class="camera">
+
+        <div class="camera-top">
+
+            CAM-1501-J
+
+            //
+
+            BIOLOGICAL SECTOR
+
+            <span class="camera-status">
+                ● RECORDING
+            </span>
+
+        </div>
+
+
+        <div class="camera-screen">
+
+            <div class="floor"></div>
+
+
+            <div
+                class="camera-lizard lizard"
+                id="cameraLizard"
+            >
+
+                <div class="tail"></div>
+
+                <div class="lizard-body"></div>
+
+                <div class="lizard-head">
+                    <div class="eye"></div>
+                </div>
+
+                <div class="leg one"></div>
+                <div class="leg two"></div>
+
+            </div>
+
+
+            <div class="camera-noise"></div>
+
+            <div class="scan"></div>
+
+        </div>
+
+
+        <div class="camera-controls">
+
+            <button
+                class="cam-button"
+                onclick="normalCamera()"
+            >
+                NORMAL
+            </button>
+
+
+            <button
+                class="cam-button"
+                onclick="analyzeCamera()"
+            >
+                ANALYZE
+            </button>
+
+
+            <button
+                class="cam-button"
+                onclick="godMode()"
+            >
+                ██ UNKNOWN
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RESEARCH LOG
+===================================================== -->
+
+<section id="research">
+
+    <div class="section-number">
+        SECTION 05
+    </div>
+
+    <h2>
+        Research Logs
+    </h2>
+
+
+    <div class="research-log">
+
+
+        <!-- LOG 01 -->
+
+        <div class="log-entry">
+
+            <div class="log-head">
+
+                <span>
+                    LOG #1501-01
+                </span>
+
+                <span>
+                    DR. KOVAL / 09:21
+                </span>
+
+            </div>
+
+
+            <p>
+
+                <strong>Dr. Коваль:</strong>
+                Итак. Мы проверим, способен ли объект
+                понимать человеческую речь.
+
+                <br><br>
+
+                SCP-1501-J сидит на камне.
+
+            </p>
+
+
+            <div class="quote">
+
+                Д-р Коваль:
+                "SCP-1501-J, если вы меня понимаете,
+                поверните голову."
+
+                <br><br>
+
+                [SCP-1501-J поворачивает голову.]
+
+                <br><br>
+
+                Д-р Коваль:
+                "..."
+
+                <br><br>
+
+                Д-р Коваль:
+                "Ладно."
+
+            </div>
+
+
+            <p>
+
+                Эксперимент прекращён.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- LOG 02 -->
+
+        <div class="log-entry">
+
+            <div class="log-head">
+
+                <span>
+                    LOG #1501-02
+                </span>
+
+                <span>
+                    DR. PETROV / 13:44
+                </span>
+
+            </div>
+
+
+            <p>
+
+                Была предпринята попытка определить
+                максимальную скорость SCP-1501-J.
+
+                <br><br>
+
+                Объект был помещён на беговую дорожку.
+
+                <br><br>
+
+                Скорость дорожки постепенно увеличивалась.
+
+            </p>
+
+
+            <div class="quote">
+
+                10 км/ч — объект стоит.
+
+                <br>
+
+                20 км/ч — объект стоит.
+
+                <br>
+
+                50 км/ч — объект стоит.
+
+                <br>
+
+                200 км/ч — объект стоит.
+
+                <br>
+
+                1000 км/ч — объект стоит.
+
+                <br>
+
+                999999999 км/ч — объект смотрит
+                на исследователя.
+
+                <br><br>
+
+                Исследователь:
+                "Извините."
+
+                <br><br>
+
+                Объект продолжает смотреть.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LOG 03 -->
+
+        <div class="log-entry">
+
+            <div class="log-head">
+
+                <span>
+                    LOG #1501-03
+                </span>
+
+                <span>
+                    DR. █████ / 18:02
+                </span>
+
+            </div>
+
+
+            <p>
+
+                Я решил спросить SCP-1501-J,
+                кем он является.
+
+                <br><br>
+
+                Он посмотрел на меня.
+
+                Затем посмотрел на стену.
+
+                Затем на потолок.
+
+                Затем снова на меня.
+
+                <br><br>
+
+                После этого вся электроника
+                в комнате одновременно показала:
+
+            </p>
+
+
+            <div class="quote">
+
+                "Я просто ящерка."
+
+            </div>
+
+
+            <p>
+
+                Мы больше не обсуждали этот вопрос.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- LOG 04 -->
+
+        <div class="log-entry">
+
+            <div class="log-head">
+
+                <span>
+                    LOG #1501-04
+                </span>
+
+                <span>
+                    O5-██ / CLASSIFIED
+                </span>
+
+            </div>
+
+
+            <p>
+
+                Совет O5 постановил прекратить
+                любые эксперименты, направленные
+                на определение истинной природы объекта.
+
+                <br><br>
+
+                В официальном документе причина
+                указана как:
+
+            </p>
+
+
+            <div class="quote">
+
+                "Нам просто страшно."
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INCIDENT
+===================================================== -->
+
+<section id="incident">
+
+    <div class="section-number">
+        SECTION 06
+    </div>
+
+    <h2>
+        Incident 1501-J-██
+    </h2>
+
+
+    <div class="incident">
+
+        <div class="incident-header">
+            ⚠ CONTAINMENT INCIDENT // LEVEL BLACK
+        </div>
+
+
+        <div class="incident-body">
+
+            <p>
+
+                14.██.20██ в 02:13 SCP-1501-J
+                покинул свой террариум.
+
+                <br><br>
+
+                Система безопасности зафиксировала
+                отсутствие объекта.
+
+                <br><br>
+
+                Через 4 секунды были активированы
+                протоколы полного карантина.
+
+            </p>
+
+
+            <div class="quote">
+
+                02:13:04 — объект отсутствует.
+
+                <br>
+
+                02:13:05 — объект обнаружен
+                в коридоре.
+
+                <br>
+
+                02:13:06 — объект отсутствует
+                в коридоре.
+
+                <br>
+
+                02:13:07 — объект обнаружен
+                на Луне.
+
+                <br>
+
+                02:13:08 — объект обнаружен
+                в кабинете директора.
+
+                <br>
+
+                02:13:09 — объект обнаружен
+                в прошлом.
+
+                <br>
+
+                02:13:10 — объект обнаружен
+                в будущем.
+
+                <br>
+
+                02:13:11 — объект обнаружен
+                в террариуме.
+
+            </div>
+
+
+            <p>
+
+                После возвращения SCP-1501-J
+                в террариум объект съел двух сверчков
+                и лёг на камень.
+
+                <br><br>
+
+                Причина инцидента неизвестна.
+
+                <br><br>
+
+                Видеозапись показывает,
+                что перед исчезновением SCP-1501-J
+                просто чихнул.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TERMINAL
+===================================================== -->
+
+<section id="terminal">
+
+    <div class="section-number">
+        SECTION 07
+    </div>
+
+    <h2>
+        Foundation Terminal
+    </h2>
+
+
+    <div class="terminal">
+
+        <div class="terminal-header">
+            FOUNDATION INTERNAL NODE // SCP-1501-J
+        </div>
+
+
+        <div
+            class="terminal-body"
+            id="terminalOutput"
+        >
+
+            SCP FOUNDATION INTERNAL NETWORK
+
+            <br>
+
+            CONNECTION ESTABLISHED.
+
+            <br>
+
+            AUTHENTICATION: LEVEL 4
+
+            <br><br>
+
+            Type
+            <strong>help</strong>
+            for available commands.
+
+            <br><br>
+
+            <span class="command">
+                status
+            </span>
+
+            <br>
+
+            > containment: STABLE
+
+            <br>
+
+            > object: RESTING
+
+            <br>
+
+            > threat: ███████
+
+            <br>
+
+            > current_activity: EATING
+
+            <br><br>
+
+            <span class="cursor"></span>
+
+        </div>
+
+    </div>
+
+
+    <div class="secret">
+
+        <div class="secret-title">
+            █████ / O5-ONLY INFORMATION
+        </div>
+
+
+        <div class="secret-content">
+
+            Документ разблокирован автоматически
+            после просмотра SCP-1501-J более 30 секунд.
+
+            <br><br>
+
+            Согласно гипотезе Совета O5,
+            SCP-1501-J не является существом,
+            обладающим невероятной силой.
+
+            <br><br>
+
+            Напротив.
+
+            <br><br>
+
+            Возможно, SCP-1501-J —
+            это единственное существо,
+            которое существует абсолютно нормально.
+
+            <br><br>
+
+            А всё остальное вокруг него
+            является аномалией.
+
+            <br><br>
+
+            <strong>
+                В таком случае SCP Foundation,
+                Земля, человечество,
+                пространство, время и сама Вселенная
+                являются частью его террариума.
+            </strong>
+
+            <br><br>
+
+            Документ закрыт.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</article>
+
 </div>
+
+</div>
+
+
+
+<footer>
+
+    SCP FOUNDATION DATABASE //
+
+    SCP-1501-J //
+
+    "THE LIZARD"
+
+    <br>
+
+    UNAUTHORIZED DUPLICATION PROHIBITED //
+
+    DOCUMENT STATUS: ACTIVE
+
+</footer>
+
 
 
 <script>
 
-/* =====================================
-   CONFIG
-===================================== */
+/* =========================================================
+   NAVIGATION
+========================================================= */
 
-const PASSWORD = "RelaxRP";
+function scrollToSection(id) {
 
-const REDIRECT_URL =
-    "https://sites.google.com/view/scp-xz/untitled-page";
+    const element =
+        document.getElementById(id);
 
+    if (!element) return;
 
-/* =====================================
-   ELEMENTS
-===================================== */
+    element.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
 
-const password =
-    document.getElementById("password");
-
-const button =
-    document.getElementById("loginButton");
-
-const message =
-    document.getElementById("message");
-
-const terminal =
-    document.getElementById("terminal");
-
-const granted =
-    document.getElementById("granted");
-
-const progressBar =
-    document.getElementById("progressBar");
+}
 
 
-/* =====================================
-   AUTHENTICATION
-===================================== */
+/* =========================================================
+   CAMERA
+========================================================= */
 
-function authenticate() {
-
-    const value = password.value;
-
-    message.className = "";
-    message.innerHTML = "";
+const lizard =
+    document.getElementById("cameraLizard");
 
 
-    if (!value) {
+function normalCamera() {
 
-        message.className =
-            "message-error";
+    document.body.classList.remove("god-mode");
 
-        message.innerHTML =
-            "> ERROR: ACCESS CODE REQUIRED";
+    lizard.style.transform =
+        "scale(.7)";
 
-        password.focus();
+}
 
-        return;
+
+function analyzeCamera() {
+
+    document.body.classList.remove("god-mode");
+
+    let count = 0;
+
+
+    const interval =
+        setInterval(() => {
+
+            const scale =
+                .4 + Math.random() * 1.5;
+
+            const x =
+                Math.random() * 30 - 15;
+
+            const y =
+                Math.random() * 20 - 10;
+
+
+            lizard.style.transform =
+                `translate(
+                    ${x}px,
+                    ${y}px
+                )
+                scale(${scale})`;
+
+
+            count++;
+
+
+            if (count >= 12) {
+
+                clearInterval(interval);
+
+                lizard.style.transform =
+                    "scale(.7)";
+
+            }
+
+        },90);
+
+}
+
+
+function godMode() {
+
+    document.body.classList.add("god-mode");
+
+
+    lizard.style.transform =
+        "scale(2.5)";
+
+
+    setTimeout(() => {
+
+        alert(
+            "ANOMALOUS EVENT\n\n" +
+            "CAMERA 1501-J HAS DETECTED " +
+            "AN ENTITY OUTSIDE OF " +
+            "THE CURRENT REALITY.\n\n" +
+            "ENTITY IDENTIFICATION:\n\n" +
+            "SCP-1501-J\n\n" +
+            "STATUS:\n" +
+            "STILL JUST A LIZARD."
+        );
+
+    },600);
+
+}
+
+
+/* =========================================================
+   TERMINAL
+========================================================= */
+
+const output =
+    document.getElementById(
+        "terminalOutput"
+    );
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key !== "Enter")
+            return;
+
+
+        const command =
+            prompt(
+                "FOUNDATION TERMINAL\n\n" +
+                "Available commands:\n" +
+                "help\n" +
+                "status\n" +
+                "powers\n" +
+                "lizard\n" +
+                "god\n" +
+                "clear"
+            );
+
+
+        if (!command)
+            return;
+
+
+        executeCommand(
+            command
+                .trim()
+                .toLowerCase()
+        );
+
+    }
+);
+
+
+function executeCommand(command) {
+
+    let response = "";
+
+
+    switch(command) {
+
+        case "help":
+
+            response =
+                "AVAILABLE COMMANDS:<br>" +
+                "status — current status<br>" +
+                "powers — threat assessment<br>" +
+                "lizard — describe object<br>" +
+                "god — █████████████<br>" +
+                "clear — clear terminal";
+
+            break;
+
+
+        case "status":
+
+            response =
+                "OBJECT: SCP-1501-J<br>" +
+                "STATUS: CONTAINED<br>" +
+                "MOOD: HUNGRY<br>" +
+                "THREAT: YES<br>" +
+                "IMMEDIATE DANGER: NO<br>" +
+                "REASON: IT IS BUSY EATING";
+
+            break;
+
+
+        case "powers":
+
+            response =
+                "POWER LEVEL: UNKNOWN<br>" +
+                "MULTIVERSAL CAPABILITY: POSSIBLE<br>" +
+                "REALITY CONTROL: POSSIBLE<br>" +
+                "OMNIPOTENCE: UNCONFIRMED<br>" +
+                "ACTUAL BEHAVIOR: SLEEPING";
+
+            break;
+
+
+        case "lizard":
+
+            response =
+                "SPECIES: LIZARD<br>" +
+                "SIZE: SMALL<br>" +
+                "INTELLIGENCE: UNKNOWN<br>" +
+                "COSMIC SIGNIFICANCE: ABSURD<br>" +
+                "LIKES: HEAT<br>" +
+                "DISLIKES: PEOPLE TOUCHING IT";
+
+            break;
+
+
+        case "god":
+
+            godMode();
+
+            response =
+                "WARNING: DO NOT CONTINUE.";
+
+            break;
+
+
+        case "clear":
+
+            output.innerHTML = "";
+
+            return;
+
+
+        default:
+
+            response =
+                "UNKNOWN COMMAND: " +
+                command;
+
     }
 
 
-    button.disabled = true;
-
-    message.className =
-        "message-loading";
-
-    message.innerHTML =
-        "> VERIFYING CREDENTIALS...";
+    const line =
+        document.createElement("div");
 
 
-    /* fake verification */
+    line.style.marginTop =
+        "12px";
 
-    setTimeout(() => {
 
-        if (value === PASSWORD) {
+    line.innerHTML =
+        "<span style='color:#58715f'>" +
+        "root@foundation:~$ " +
+        "</span>" +
 
-            accessGranted();
+        command +
 
-        } else {
+        "<br>" +
 
-            accessDenied();
+        "<span style='color:#9ca69f'>" +
+        response +
+        "</span>";
 
-        }
 
-    }, 750);
+    output.appendChild(line);
+
+
+    output.scrollTop =
+        output.scrollHeight;
+
 }
 
 
-/* =====================================
-   ACCESS DENIED
-===================================== */
+/* =========================================================
+   RANDOM SYSTEM GLITCH
+========================================================= */
 
-function accessDenied() {
+setInterval(() => {
 
-    button.disabled = false;
+    if (
+        Math.random() < .025
+    ) {
 
-    message.className =
-        "message-error";
-
-    message.innerHTML =
-        "> ACCESS DENIED<br>" +
-        "> INVALID ACCESS CODE";
-
-
-    terminal.classList.remove("denied");
-
-    /* restart animation */
-
-    void terminal.offsetWidth;
-
-    terminal.classList.add("denied");
+        const status =
+            document.querySelector(
+                ".status"
+            );
 
 
-    password.value = "";
+        status.style.opacity =
+            ".2";
 
-    password.focus();
-}
-
-
-/* =====================================
-   ACCESS GRANTED
-===================================== */
-
-function accessGranted() {
-
-    message.className =
-        "message-success";
-
-    message.innerHTML =
-        "> CREDENTIALS VERIFIED<br>" +
-        "> ACCESS GRANTED";
-
-
-    setTimeout(() => {
-
-        granted.classList.add("active");
 
         setTimeout(() => {
 
-            progressBar.style.width = "100%";
+            status.style.opacity =
+                "1";
 
-        }, 100);
-
-    }, 300);
-
-
-    /*
-       ВАЖНО:
-
-       Это уже не iframe Google Sites.
-       GitHub Pages является обычной
-       страницей, поэтому браузер
-       нормально переходит на URL.
-    */
-
-    setTimeout(() => {
-
-        window.location.assign(REDIRECT_URL);
-
-    }, 1600);
-}
-
-
-/* =====================================
-   EVENTS
-===================================== */
-
-button.addEventListener(
-    "click",
-    authenticate
-);
-
-
-password.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Enter") {
-
-            authenticate();
-
-        }
+        },120);
 
     }
-);
+
+},1000);
 
 
-/* =====================================
-   FOCUS
-===================================== */
+/* =========================================================
+   IDLE LIZARD EVENT
+========================================================= */
 
-window.addEventListener(
-    "load",
-    () => {
-        password.focus();
+setInterval(() => {
+
+    if (
+        Math.random() < .12
+    ) {
+
+        const original =
+            document.title;
+
+
+        document.title =
+            "SCP-1501-J IS WATCHING";
+
+
+        setTimeout(() => {
+
+            document.title =
+                original;
+
+        },1500);
+
     }
-);
+
+},12000);
 
 </script>
 
